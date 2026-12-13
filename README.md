@@ -1,5 +1,9 @@
 # dsh-plugin-modern-web-guidance
 
+[![npm](https://img.shields.io/npm/v/dsh-plugin-modern-web-guidance)](https://www.npmjs.com/package/dsh-plugin-modern-web-guidance)
+[![test](https://github.com/korosu/dsh-plugin-modern-web-guidance/actions/workflows/test.yml/badge.svg)](https://github.com/korosu/dsh-plugin-modern-web-guidance/actions/workflows/test.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) plugin that gives the agent
 Google Chrome's [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance): short, curated
 guides on modern web platform APIs. The agent looks up the current native solution before writing
@@ -50,6 +54,17 @@ If your model skips the tools, add a line to your project's `AGENTS.md`:
 ```
 Before any HTML/CSS/client-side JS task, call modern_web_search, then modern_web_retrieve.
 ```
+
+### Together with dsh-plugin-web-quality-skills
+
+This plugin pairs well with [dsh-plugin-web-quality-skills](https://github.com/korosu/dsh-plugin-web-quality-skills).
+They use different tool names, so they do not collide.
+
+- `modern_web_*` (this plugin) decides **which modern API to write**. Use it when building UI.
+- `web_quality_*` decides **how to audit and verify** a page (performance, Core Web Vitals, accessibility, SEO).
+
+Both touch performance and accessibility, so for a task like "fix LCP" the agent may reasonably call both. For a
+strict split, put this in `AGENTS.md`: *write new UI with modern_web_*, audit and review with web_quality_*.*
 
 ## Updating
 
