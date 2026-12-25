@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-modern-web-guidance",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "DeepSeek Harness plugin that adds three tools (search, retrieve, list) for Chrome's Modern Web Guidance, so the agent writes modern HTML, CSS and JS.",
   "author": "korosu",
   "license": "MIT",
